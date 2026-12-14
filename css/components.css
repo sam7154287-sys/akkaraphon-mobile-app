@@ -1,0 +1,1326 @@
+/**
+ * components.css
+ * Modern Blue Pixel UI Component Library (Retro Arcade & 8-Bit/16-Bit Cyber Design)
+ * ส่วนประกอบ UI สไตล์ Pixel Art คมชัด ไร้ส่วนโค้งมน (Zero Border-Radius)
+ * ผสานมิติ Hard Pixel Drop Shadow, 3D Pixel Bevel Buttons, และ Cyber Electric Cyan Palette
+ */
+
+/* =========================================================
+   1. ปุ่มกดสไตล์ Pixel 3D Bevel (Arcade Tactile Press Effect)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 11px 20px;
+  border: 3px solid #050a14;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  text-decoration: none;
+  min-height: 48px;
+  position: relative;
+  user-select: none;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ปุ่มเมื่อถูกกด (Pixel Pushdown Reaction) */
+.btn:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ปุ่มหลัก Primary Cyber Blue Pixel Button */
+.btn-primary {
+  background: var(--pixel-blue-primary);
+  color: #ffffff;
+  border-color: #040812;
+  box-shadow: 
+    inset 3px 3px 0px #38bdf8,
+    inset -3px -3px 0px #034f84,
+    4px 4px 0px var(--pixel-shadow-black);
+  text-shadow: 1px 1px 0 #040812;
+}
+
+.btn-primary:hover {
+  background: #0ea5e9;
+  box-shadow: 
+    inset 3px 3px 0px #7dd3fc,
+    inset -3px -3px 0px #0284c7,
+    4px 4px 0px var(--pixel-shadow-black);
+}
+
+.btn-primary:active {
+  box-shadow: 
+    inset 2px 2px 0px #38bdf8,
+    inset -2px -2px 0px #034f84,
+    2px 2px 0px var(--pixel-shadow-black);
+}
+
+/* ปุ่มกรอบ Outline Pixel Button */
+.btn-outline {
+  background: #0d1a33;
+  color: var(--pixel-cyan);
+  border: 3px solid var(--pixel-cyan);
+  box-shadow: 
+    inset 2px 2px 0px rgba(0, 240, 255, 0.3),
+    inset -2px -2px 0px rgba(0, 0, 0, 0.5),
+    4px 4px 0px var(--pixel-shadow-black);
+  text-shadow: 1px 1px 0 #000;
+}
+
+.btn-outline:hover {
+  background: var(--pixel-cyan);
+  color: #060d1b;
+  border-color: #ffffff;
+  box-shadow: 
+    4px 4px 0px var(--pixel-shadow-black),
+    0 0 14px var(--pixel-cyan);
+}
+
+.btn-outline:active {
+  box-shadow: 2px 2px 0px var(--pixel-shadow-black);
+}
+
+/* ปุ่มรอง Secondary Dark Pixel Button */
+.btn-secondary {
+  background: #142544;
+  color: #e0f2fe;
+  border: 3px solid #1e3a8a;
+  box-shadow: 
+    inset 2px 2px 0px #38bdf8,
+    inset -2px -2px 0px #061124,
+    3px 3px 0px var(--pixel-shadow-black);
+}
+
+.btn-secondary:hover {
+  background: #1c335c;
+  color: #ffffff;
+  border-color: var(--pixel-sky);
+}
+
+.btn-secondary:active {
+  box-shadow: 1px 1px 0px var(--pixel-shadow-black);
+}
+
+/* ปุ่มแจ้งเตือน Danger Red Pixel Button */
+.btn-danger {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #4c0519;
+  box-shadow: 
+    inset 3px 3px 0px #fda4af,
+    inset -3px -3px 0px #881337,
+    4px 4px 0px var(--pixel-shadow-black);
+  text-shadow: 1px 1px 0 #4c0519;
+}
+
+.btn-danger:hover {
+  background: #f43f5e;
+}
+
+.btn-danger:active {
+  box-shadow: 
+    inset 2px 2px 0px #fda4af,
+    inset -2px -2px 0px #881337,
+    2px 2px 0px var(--pixel-shadow-black);
+}
+
+/* ปุ่มสำเร็จ Success Green Pixel Button */
+.btn-success {
+  background: #059669;
+  color: #ffffff;
+  border-color: #022c22;
+  box-shadow: 
+    inset 3px 3px 0px #6ee7b7,
+    inset -3px -3px 0px #064e3b,
+    4px 4px 0px var(--pixel-shadow-black);
+  text-shadow: 1px 1px 0 #022c22;
+}
+
+.btn-success:hover {
+  background: #10b981;
+}
+
+.btn-success:active {
+  box-shadow: 
+    inset 2px 2px 0px #6ee7b7,
+    inset -2px -2px 0px #064e3b,
+    2px 2px 0px var(--pixel-shadow-black);
+}
+
+.btn-sm {
+  font-size: 13px;
+  padding: 8px 15px;
+  min-height: 38px;
+}
+
+.btn-xs {
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  padding: 6px 10px;
+  min-height: 32px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   2. Pixel Cards & Arcade Panels
+   ========================================================= */
+.card {
+  background: var(--pixel-blue-card);
+  border: 3px solid var(--pixel-border-color);
+  box-shadow: 5px 5px 0px var(--pixel-shadow-black);
+  padding: 22px;
+  margin-bottom: 20px;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  color: #e0f2fe;
+}
+
+/* ลวดลายมุมพิกเซลประดับการ์ด (Pixel Corner Accents) */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--pixel-cyan);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--pixel-cyan);
+}
+
+.card:hover {
+  border-color: var(--pixel-sky);
+}
+
+/* การ์ด Hero Banner ประจำหน้าหลัก */
+.card-hero {
+  background: linear-gradient(135deg, #0b1a36 0%, #10264f 60%, #09172f 100%);
+  border: 3px solid var(--pixel-cyan);
+  box-shadow: 
+    6px 6px 0px var(--pixel-shadow-black),
+    0 0 16px rgba(0, 240, 255, 0.2);
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #060e1d;
+  border: 2px solid var(--pixel-cyan);
+  color: var(--pixel-cyan);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  box-shadow: 3px 3px 0 var(--pixel-shadow-black);
+  letter-spacing: 0.8px;
+}
+
+.hero-tag-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--pixel-cyan);
+  box-shadow: 0 0 6px var(--pixel-cyan);
+  animation: pixelBlink 1.2s infinite steps(2);
+}
+
+@keyframes pixelBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+  text-shadow: 3px 3px 0 var(--pixel-shadow-black);
+}
+
+.hero-desc {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto 20px auto;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================================
+   3. การ์ดข่าวสารและกิจกรรม (Arcade News Board)
+   ========================================================= */
+.news-card {
+  padding: 18px 20px;
+  transition: all 0.15s ease;
+  border-left: 6px solid var(--pixel-cyan);
+}
+
+.news-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--pixel-shadow-black);
+}
+
+.news-card-badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+.badge-event {
+  background: #14294d;
+  color: var(--pixel-cyan);
+  border: 2px solid var(--pixel-cyan);
+}
+
+.badge-news {
+  background: #1c2738;
+  color: var(--pixel-sky);
+  border: 2px solid var(--pixel-sky);
+}
+
+.news-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.news-card-summary {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+
+.news-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--pixel-sky);
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  background: #081224;
+  border: 1px dashed #1e3a8a;
+}
+
+.news-card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   4. ฟอร์มและช่องกรอกข้อมูลสไตล์ CRT Pixel Terminal
+   ========================================================= */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e0f2fe;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.form-label .required {
+  color: #f87171;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.form-control,
+.form-select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 12px 14px;
+  background: #081120;
+  color: #f8fafc;
+  border: 3px solid #1e3a8a;
+  box-shadow: 
+    inset 3px 3px 0px var(--pixel-shadow-black),
+    2px 2px 0px rgba(56, 189, 248, 0.15);
+  transition: all 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-control::placeholder {
+  color: #64748b;
+  font-family: var(--font-body);
+}
+
+.form-control:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--pixel-cyan);
+  background: #0b172a;
+  box-shadow: 
+    inset 3px 3px 0px var(--pixel-shadow-black),
+    0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+/* Custom Pixel Dropdown Indicator */
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2300f0ff' d='M4 6h8l-4 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+/* ข้อความแจ้งเตือนความผิดพลาดใต้ช่องกรอก (NFR-02, NFR-05) */
+.form-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f87171;
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border-left: 3px solid #ef4444;
+}
+
+.form-error-msg::before {
+  content: "[!]";
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  color: #ef4444;
+}
+
+.has-error .form-control,
+.has-error .form-select {
+  border-color: #ef4444 !important;
+  box-shadow: 
+    inset 3px 3px 0px var(--pixel-shadow-black),
+    0 0 8px rgba(239, 68, 68, 0.5) !important;
+}
+
+/* =========================================================
+   5. Step Indicator (8-Bit Quest Stepper)
+   ========================================================= */
+.form-step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #081224;
+  border: 2px solid #1e3a8a;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  box-shadow: 3px 3px 0px var(--pixel-shadow-black);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-step-indicator .step-active {
+  color: var(--pixel-cyan);
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+}
+
+/* กล่องสรุปข้อมูลขั้นตอนที่ 2 */
+.summary-card {
+  background: #09152b;
+  border: 2px solid #1e3a8a;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #1e3a8a;
+  font-size: 14px;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row .label {
+  color: var(--text-muted);
+}
+
+.summary-row .value {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* =========================================================
+   6. หน้าติดตามสถานะและ Stepper Timeline (Wireframe 4.6)
+   ========================================================= */
+.status-card {
+  border: 3px solid var(--pixel-sky);
+  padding: 22px;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #1e3a8a;
+  margin-bottom: 16px;
+}
+
+.status-badge {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border: 2px solid;
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+  letter-spacing: 0.3px;
+}
+
+.badge-pending {
+  background: var(--status-pending-bg);
+  color: var(--status-pending);
+  border-color: var(--status-pending-border);
+}
+
+.badge-approved {
+  background: var(--status-approved-bg);
+  color: var(--status-approved);
+  border-color: var(--status-approved-border);
+}
+
+.badge-rejected {
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected);
+  border-color: var(--status-rejected-border);
+}
+
+.status-detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #091429;
+  border: 2px solid #162a4d;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.status-detail-group .detail-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.status-detail-group .detail-item .label {
+  color: var(--text-muted);
+}
+
+.status-detail-group .detail-item .value {
+  color: #ffffff;
+}
+
+/* 8-Bit Checkpoint Stepper Timeline */
+.timeline-stepper {
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-stepper::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 33px;
+  width: 4px;
+  background: #1e3a8a;
+  z-index: 1;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-marker {
+  width: 30px;
+  height: 30px;
+  background: #060d1b;
+  border: 2px solid #1e3a8a;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+  flex-shrink: 0;
+}
+
+.timeline-item.completed .timeline-marker {
+  background: var(--status-approved);
+  border-color: #ffffff;
+  color: #060d1b;
+}
+
+.timeline-item.pending .timeline-marker {
+  background: var(--status-pending);
+  border-color: #ffffff;
+  color: #060d1b;
+}
+
+.timeline-content {
+  flex-grow: 1;
+  background: #081224;
+  border: 2px solid #162a4d;
+  padding: 8px 12px;
+}
+
+.timeline-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.timeline-time {
+  font-size: 12px;
+  color: var(--pixel-sky);
+  margin-top: 2px;
+}
+
+.officer-notes-box {
+  background: #060d1c;
+  border-left: 4px solid var(--pixel-cyan);
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+
+.officer-notes-box .note-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pixel-cyan);
+  margin-bottom: 4px;
+}
+
+.officer-notes-box .note-content {
+  font-size: 13.5px;
+  color: #e0f2fe;
+}
+
+/* แถบตัวช่วยทดสอบ (Demo Switcher) */
+.demo-status-switcher {
+  margin-top: 18px;
+  padding: 12px;
+  background: #081224;
+  border: 1px dashed var(--pixel-sky);
+}
+
+.demo-status-switcher .demo-label {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--pixel-sky);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.demo-status-switcher .demo-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   7. Filter Chips & ค้นหา
+   ========================================================= */
+.search-filter-box {
+  margin-bottom: 18px;
+}
+
+.filter-chips-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filter-chip {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  background: #0c1830;
+  color: var(--text-muted);
+  border: 2px solid #1e3a8a;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover {
+  color: #ffffff;
+  border-color: var(--pixel-sky);
+}
+
+.filter-chip.active {
+  background: var(--pixel-blue-primary);
+  color: #ffffff;
+  border-color: var(--pixel-cyan);
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+/* =========================================================
+   8. QR Scanner Viewfinder (8-Bit Cyber Reticle)
+   ========================================================= */
+.qr-scanner-frame {
+  background: #050b17;
+  border: 3px solid var(--pixel-cyan);
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 
+    inset 0 0 18px rgba(0, 0, 0, 0.8),
+    4px 4px 0px var(--pixel-shadow-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-viewfinder {
+  width: 220px;
+  height: 220px;
+  margin: 18px auto;
+  border: 2px dashed rgba(0, 240, 255, 0.4);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 240, 255, 0.03);
+}
+
+/* มุมเป้าเล็งพิกเซล (Pixel Corner Brackets) */
+.scan-corner-tr {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-top: 4px solid var(--pixel-cyan);
+  border-right: 4px solid var(--pixel-cyan);
+}
+
+.scan-corner-bl {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 4px solid var(--pixel-cyan);
+  border-left: 4px solid var(--pixel-cyan);
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--pixel-cyan);
+  box-shadow: 0 0 10px var(--pixel-cyan);
+  display: none;
+}
+
+.qr-scanner-frame.scanning .scan-line {
+  display: block;
+  animation: pixelScanlineMotion 1.8s infinite linear;
+}
+
+@keyframes pixelScanlineMotion {
+  0% { top: 0%; }
+  50% { top: 96%; }
+  100% { top: 0%; }
+}
+
+.checkin-result-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #09152b;
+  border: 2px solid #1e3a8a;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: 3px 3px 0 var(--pixel-shadow-black);
+}
+
+.checkin-result-box.success {
+  border-color: var(--status-approved);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.checkin-result-box .result-icon {
+  font-size: 24px;
+}
+
+/* =========================================================
+   9. บัตรสมาชิกดิจิทัล (8-Bit VIP Cyber Member Pass)
+   ========================================================= */
+.digital-membership-card {
+  background: linear-gradient(135deg, #09152b 0%, #10264d 50%, #0c1a36 100%);
+  border: 4px solid var(--pixel-cyan);
+  box-shadow: 
+    8px 8px 0px var(--pixel-shadow-black),
+    0 0 20px rgba(0, 240, 255, 0.3);
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* เส้นตกแต่งกริดพิกเซลบนบัตร */
+.digital-membership-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+.card-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pixel-cyan);
+  letter-spacing: 0.8px;
+}
+
+.card-institution {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pixel-sky);
+  margin-top: 4px;
+}
+
+/* ชิปการ์ดอัจฉริยะแบบพิกเซลทองคำ (Pixel Gold Microchip) */
+.pixel-gold-chip {
+  margin: 14px 0 8px 0;
+  width: 44px;
+  height: 32px;
+  background: #f59e0b;
+  border: 2px solid #fef08a;
+  box-shadow: 
+    2px 2px 0 var(--pixel-shadow-black),
+    inset 2px 2px 0 #fde047,
+    inset -2px -2px 0 #b45309;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixel-gold-chip::before {
+  content: "";
+  width: 28px;
+  height: 18px;
+  border: 1px dashed #78350f;
+}
+
+.card-body-content {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.card-avatar-box {
+  width: 68px;
+  height: 68px;
+  background: #060e1d;
+  border: 3px solid #fbbf24;
+  box-shadow: 3px 3px 0 var(--pixel-shadow-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.card-user-info {
+  flex-grow: 1;
+}
+
+.card-fullname {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.card-row {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+
+.card-row .card-label {
+  color: var(--text-muted);
+}
+
+.card-row .card-val {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.card-row .card-val.highlight-val {
+  color: var(--pixel-cyan);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+/* พื้นที่แสดง QR Code ในบัตรดิจิทัล */
+.card-qr-section {
+  background: #060d1b;
+  border: 2px solid #1e3a8a;
+  padding: 16px;
+  text-align: center;
+  margin-top: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-qr-section .qr-box {
+  width: 170px;
+  height: 170px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  padding: 8px;
+  margin: 0 auto;
+  box-shadow: 4px 4px 0px var(--pixel-shadow-black);
+  image-rendering: pixelated;
+}
+
+.card-qr-section .qr-caption {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--pixel-sky);
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+.card-footer-note {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   10. สถิติและแดชบอร์ดเจ้าหน้าที่ (Wireframe 4.10)
+   ========================================================= */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #0a172e;
+  border: 3px solid #1e3a8a;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 4px 4px 0px var(--pixel-shadow-black);
+  transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translate(-1px, -1px);
+}
+
+.stat-card.primary {
+  border-color: var(--pixel-cyan);
+}
+
+.stat-card.warning {
+  border-color: var(--status-pending);
+}
+
+.stat-card.success {
+  border-color: var(--status-approved);
+}
+
+.stat-card.danger {
+  border-color: var(--status-rejected);
+}
+
+.stat-num {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+.stat-lbl {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.quick-action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* =========================================================
+   11. ตารางรายงานและลิสต์การจัดการ (Wireframe 4.11 - 4.14)
+   ========================================================= */
+.app-item-card,
+.member-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #0a162c;
+  border: 2px solid #1e3a8a;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 3px 3px 0 var(--pixel-shadow-black);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 12px;
+}
+
+.data-table th {
+  background: #060d1b;
+  color: var(--pixel-cyan);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border: 2px solid #1e3a8a;
+  letter-spacing: 0.3px;
+}
+
+.data-table td {
+  padding: 12px;
+  border: 2px solid #1e3a8a;
+  background: #09152b;
+  color: #f8fafc;
+}
+
+.data-table tr:nth-child(even) td {
+  background: #0c1c38;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: #060d1b;
+  border: 2px solid #1e3a8a;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #00f0ff);
+  box-shadow: 0 0 8px var(--pixel-cyan);
+}
+
+/* =========================================================
+   12. QR Code กิจกรรมสำหรับเจ้าหน้าที่ (Wireframe 4.16)
+   ========================================================= */
+.event-qr-wrapper {
+  text-align: center;
+  padding: 16px;
+  background: #070e1c;
+  border: 3px solid var(--pixel-cyan);
+  box-shadow: 4px 4px 0px var(--pixel-shadow-black);
+}
+
+.qr-svg-large {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 10px;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 var(--pixel-shadow-black);
+  image-rendering: pixelated;
+}
+
+.qr-svg-element {
+  width: 100%;
+  height: 100%;
+  shape-rendering: crispEdges;
+}
+
+/* =========================================================
+   13. เมนูด้านล่าง Floating Bottom Nav (Retro Handheld Console Dock)
+   ========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: #091428;
+  border-top: 3px solid var(--pixel-cyan);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 950;
+  box-shadow: 
+    0 -4px 0 var(--pixel-shadow-black),
+    0 -6px 20px rgba(0, 240, 255, 0.2);
+  padding: 0 8px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  transition: all 0.15s ease;
+  position: relative;
+  flex: 1;
+}
+
+.nav-item .nav-icon {
+  font-size: 20px;
+  transition: transform 0.15s ease;
+}
+
+.nav-item .nav-label {
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+}
+
+.nav-item.active {
+  color: var(--pixel-cyan);
+}
+
+.nav-item.active .nav-icon {
+  transform: translateY(-2px);
+}
+
+.nav-item.active .nav-label {
+  font-weight: 700;
+  text-shadow: 0 0 6px var(--pixel-cyan);
+}
+
+/* ตัวชี้บอกหน้าปัจจุบันแบบ 8-Bit Pip Cursor */
+.nav-item.active::before {
+  content: "▲";
+  position: absolute;
+  top: -12px;
+  font-size: 10px;
+  color: var(--pixel-cyan);
+  animation: pixelCursorBounce 0.8s infinite alternate steps(2);
+}
+
+@keyframes pixelCursorBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+/* =========================================================
+   14. หน้าต่างแจ้งเตือน Modal Dialog (16-Bit RPG Dialog Box)
+   ========================================================= */
+.app-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-modal.active {
+  display: flex;
+}
+
+.modal-dialog {
+  background: #0b1830;
+  border: 4px solid var(--pixel-cyan);
+  box-shadow: 
+    8px 8px 0px var(--pixel-shadow-black),
+    0 0 24px rgba(0, 240, 255, 0.35);
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  animation: pixelModalPop 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes pixelModalPop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  background: #060e1d;
+  border-bottom: 3px solid var(--pixel-cyan);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pixel-cyan);
+}
+
+.modal-header::before {
+  content: "◆ [SYSTEM DIALOG]";
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--pixel-sky);
+  letter-spacing: 0.5px;
+}
+
+.modal-body {
+  padding: 20px 18px;
+  font-size: 14px;
+  color: #e0f2fe;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  background: #081224;
+  border-top: 2px solid #1e3a8a;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Prototype Notice Box ภายใน Modal */
+.prototype-notice-box {
+  background: #081224;
+  border: 2px dashed var(--pixel-sky);
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.prototype-badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--status-pending);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* SPA Views visibility */
+.app-view {
+  display: none;
+}
+
+.app-view.active {
+  display: block;
+  animation: pixelFadeIn 0.2s ease-in-out;
+}
+
+@keyframes pixelFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.whitespace-pre-line {
+  white-space: pre-line;
+}

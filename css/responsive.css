@@ -1,0 +1,184 @@
+/**
+ * responsive.css
+ * Modern Blue Pixel UI Responsive Layout & Retro Arcade Cyberdeck Simulator
+ */
+
+/* =========================================================
+   1. สไตล์เริ่มต้นบนอุปกรณ์มือถือ (Mobile-First < 768px)
+   ========================================================= */
+@media (max-width: 767.98px) {
+  .app-container {
+    width: 100%;
+    padding: 16px 14px;
+  }
+
+  .quick-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    padding: 0 14px;
+  }
+
+  .app-header .brand-subtitle {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .stat-num {
+    font-size: 26px;
+  }
+
+  .summary-actions {
+    flex-direction: column;
+  }
+
+  .summary-actions .btn {
+    width: 100%;
+  }
+
+  .card-body-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   2. แท็บเล็ตและหน้าจอกลาง (Tablet >= 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 760px;
+    padding: 28px 24px;
+    margin: 0 auto;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .quick-action-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .app-item-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .app-item-actions {
+    flex-shrink: 0;
+  }
+
+  .member-item-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .member-actions-col {
+    display: flex;
+    gap: 8px;
+  }
+
+  .filter-chips-bar {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   3. หน้าจอคอมพิวเตอร์ขนาดใหญ่ (Desktop >= 1024px)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .app-container {
+    max-width: 900px;
+    padding: 34px 30px;
+    margin: 0 auto;
+  }
+
+  .quick-action-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* ปรับปรุงเมนูด้านล่างบนคอมพิวเตอร์ให้เป็น Retro Cyberdeck Floating Dock */
+  .bottom-nav {
+    max-width: 620px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    border: 3px solid var(--pixel-cyan);
+    box-shadow: 
+      6px 6px 0px var(--pixel-shadow-black),
+      0 0 24px rgba(0, 240, 255, 0.3);
+  }
+
+  body {
+    padding-bottom: 110px;
+  }
+}
+
+/* =========================================================
+   4. โหมดจำลองกรอบมือถือ (Retro Arcade Cyberdeck Frame Simulator)
+   ========================================================= */
+body.mobile-frame-mode {
+  background-color: #040812;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0 60px 0;
+}
+
+body.mobile-frame-mode .app-shell-frame {
+  width: 420px;
+  min-height: 860px;
+  max-width: 100%;
+  background-color: var(--pixel-blue-bg);
+  border: 5px solid var(--pixel-cyan);
+  box-shadow: 
+    12px 12px 0px var(--pixel-shadow-black),
+    0 0 35px rgba(0, 240, 255, 0.35);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+body.mobile-frame-mode .mobile-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--pixel-cyan);
+  background: #060d1b;
+  border-bottom: 2px solid #1e3a8a;
+  letter-spacing: 0.5px;
+}
+
+body.mobile-frame-mode .mobile-notch {
+  width: 100px;
+  height: 14px;
+  background-color: #0d1a33;
+  border: 2px solid var(--pixel-cyan);
+  border-top: none;
+}

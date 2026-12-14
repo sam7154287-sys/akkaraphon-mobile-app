@@ -1,0 +1,6 @@
+# โฟลเดอร์สำเนาซ้ำซ้อนของโปรเจกต์ที่ซ้อนอยู่ภายใน root
+/akkaraphon-mobileapp-backend/
+
+# ไฟล์ระบบปฏิบัติการ
+.DS_Store
+Thumbs.db

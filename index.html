@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ระบบสมัครสมาชิกชมรม (Club Membership Registration System) - Modern Blue Pixel UI</title>
+  
+  <!-- ฟอนต์มาตรฐาน Modern Pixel UI และ Arcade Thai Typography (Chakra Petch, Silkscreen, Press Start 2P, Prompt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&family=Prompt:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="pixel-theme">
+
+  <!-- Decorative Pixel Matrix & Cyber Scanline Grid (สไตล์ Pixel Cyber Blue ทันสมัย) -->
+  <div class="pixel-bg-grid" aria-hidden="true">
+    <div class="pixel-scanline"></div>
+  </div>
+
+  <!-- แถบแจ้งเตือนระดับบนสุด: แจ้งสถานะ Frontend Prototype ชัดเจนตามข้อกำหนด -->
+  <aside id="global-mock-banner" class="global-mock-banner" aria-label="แถบแจ้งเตือนสถานะต้นแบบ">
+    👾 <strong>[PIXEL DEMO MODE]</strong> ข้อมูลจำลองในหน่วยความจำไคลเอนต์ (Client RAM) ยังไม่มีการเชื่อมต่อกับ Backend หรือ Database จริง
+  </aside>
+
+  <!-- Mobile Frame Shell Wrapper (รองรับการทดสอบทั้งบนมือถือและคอมพิวเตอร์) -->
+  <div class="app-shell-frame">
+    
+    <!-- แถบจำลอง Status Bar เมื่อเปิด Mobile Frame Mode -->
+    <header class="mobile-status-bar" aria-hidden="true">
+      <span class="pixel-status-clock">09:41</span>
+      <div class="mobile-notch"></div>
+      <span class="pixel-status-indicators">📶 5G 🔋 100%</span>
+    </header>
+
+    <!-- Header หลักของเว็บแอปพลิเคชัน (Pixel Arcade Header) -->
+    <header class="app-header">
+      <div class="brand-wrapper" data-navigate="view-home">
+        <div class="brand-logo-icon">👾</div>
+        <div>
+          <div class="brand-title">ระบบสมัครสมาชิกชมรม</div>
+          <div class="brand-subtitle">Pixel Cyber Platform 2026</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="current-role-badge" class="role-badge role-applicant">LVL.1 ผู้สมัคร</span>
+        <button type="button" class="btn btn-xs btn-outline" id="btn-toggle-frame" title="สลับโหมดกรอบมือถือ / เต็มจอ" onclick="document.body.classList.toggle('mobile-frame-mode')">📱 สลับมุมมอง</button>
+      </div>
+    </header>
+
+    <!-- แถบจำลองการสลับบทบาทผู้ใช้งาน (Demo Role Switcher) สไตล์ Segmented Pixel Control -->
+    <div class="role-switcher-bar">
+      <span class="role-switcher-title">[ สลับบทบาททดสอบ ]:</span>
+      <div class="role-btn-group">
+        <button type="button" class="role-btn active" data-role="applicant">ผู้สมัคร</button>
+        <button type="button" class="role-btn" data-role="member">สมาชิกชมรม</button>
+        <button type="button" class="role-btn" data-role="officer">เจ้าหน้าที่</button>
+      </div>
+    </div>
+
+    <!-- Main Container สำหรับแสดงผลแต่ละหน้าจอ (SPA Views) -->
+    <main class="app-container">
+
+      <!-- ========================================== -->
+      <!-- 1. หน้าแรก (Home View - Wireframe 4.1) -->
+      <!-- ========================================== -->
+      <section id="view-home" class="app-view active">
+        <div class="card card-hero">
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span> [ 🕹️ 8-BIT PASS 2026 ]
+          </div>
+          <h1 class="hero-title">ระบบรับสมัครสมาชิกชมรม</h1>
+          <p class="hero-desc">ยกระดับสู่ระบบดิจิทัลเต็มรูปแบบ ไร้กระดาษ สะดวก ปลอดภัย และติดตามสถานะได้ทันที</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-navigate="view-apply-step1">
+              <span>✍️ สมัครสมาชิกชมรม</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-navigate="view-status">
+              <span>🔍 ตรวจสอบสถานะใบสมัคร</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="view-header flex-between mt-4">
+          <div>
+            <h2 class="view-title">ข่าวสารและกิจกรรมล่าสุด</h2>
+            <div class="view-desc">ติดตามประกาศสำคัญและกำหนดการกิจกรรมชมรม</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-navigate="view-news">ดูทั้งหมด ➔</button>
+        </div>
+
+        <!-- รายการไฮไลท์ข่าวสาร 2 รายการแรก -->
+        <div class="card news-card">
+          <div class="news-card-badge badge-event">กิจกรรมเด่น</div>
+          <h3 class="news-card-title">สัมมนาเปิดบ้านชมรมประจำปีการศึกษา 2569 (Club Open House)</h3>
+          <p class="news-card-summary">พบกับการแนะนำชมรม บูธกิจกรรม และสาธิตผลงาน พร้อมเปิดรับสมัครสมาชิกรอบพิเศษ</p>
+          <div class="news-card-meta">
+            <span>📅 18 พ.ย. 2569 • ⏰ 13:00 - 16:30 น.</span>
+            <span>📍 หอประชุมใหญ่ อาคารเฉลิมพระเกียรติ</span>
+          </div>
+          <div class="news-card-actions">
+            <button type="button" class="btn btn-sm btn-outline" onclick="App.openNewsDetailModal('EVT-01')">อ่านรายละเอียด</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="App.goToEventCheckin('EVT-2026-01')">สแกนเช็กชื่อ</button>
+          </div>
+        </div>
+
+        <div class="card news-card">
+          <div class="news-card-badge badge-news">ข่าวสาร</div>
+          <h3 class="news-card-title">ประกาศกำหนดการรับสมัครสมาชิกชมรม ภาคเรียนที่ 2/2569</h3>
+          <p class="news-card-summary">เปิดรับสมัครตั้งแต่วันที่ 1 - 20 พฤศจิกายน 2569 ผ่านระบบออนไลน์เท่านั้น</p>
+          <div class="news-card-meta">
+            <span>📅 05 พ.ย. 2569</span>
+          </div>
+          <div class="news-card-actions">
+            <button type="button" class="btn btn-sm btn-outline" onclick="App.openNewsDetailModal('NEWS-01')">อ่านรายละเอียด</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 2. หน้าเข้าสู่ระบบ (Login - Wireframe 4.2) -->
+      <!-- ========================================== -->
+      <section id="view-login" class="app-view">
+        <div class="view-header text-center">
+          <h2 class="view-title">เข้าสู่ระบบ</h2>
+          <div class="view-desc">ระบุข้อมูลประจำตัวเพื่อเข้าถึงบริการชมรมดิจิทัล</div>
+        </div>
+
+        <div class="card">
+          <form id="form-login" action="process_form.php" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="login">
+            <div class="form-group">
+              <label for="login-username" class="form-label">รหัสผู้ใช้ / อีเมล / รหัสนักศึกษา <span class="required">*</span></label>
+              <input type="text" id="login-username" name="username" class="form-control" placeholder="เช่น 66010023 หรือ user@student.ac.th" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password" class="form-label">รหัสผ่าน <span class="required">*</span></label>
+              <input type="password" id="login-password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">เข้าสู่ระบบ ➔</button>
+
+            <div class="text-center mt-3 text-sm">
+              ยังไม่มีบัญชี? <a href="#" class="font-bold text-primary" data-navigate="view-register">สมัครบัญชีใหม่ที่นี่</a>
+            </div>
+          </form>
+
+          <!-- ตัวช่วยทดสอบ (Demo Quick Login) -->
+          <div class="demo-status-switcher mt-4">
+            <span class="demo-label">⚡ ตัวช่วยทดสอบ (คลิกเพื่อกรอกอัตโนมัติ):</span>
+            <div class="demo-buttons">
+              <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('login-username').value='66010023'; document.getElementById('login-password').value='123456';">ผู้สมัคร (นายกิตติศักดิ์)</button>
+              <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('login-username').value='officer@club.ac.th'; document.getElementById('login-password').value='123456';">เจ้าหน้าที่ชมรม</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 3. หน้าสมัครบัญชี (Register - Wireframe 4.3) -->
+      <!-- ========================================== -->
+      <section id="view-register" class="app-view">
+        <div class="view-header text-center">
+          <h2 class="view-title">สมัครบัญชีผู้ใช้ใหม่</h2>
+          <div class="view-desc">สร้างบัญชีประจำตัวสำหรับสมัครสมาชิกชมรมในสถานศึกษา</div>
+        </div>
+
+        <div class="card">
+          <form id="form-register" action="process_form.php" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="register">
+            <div class="form-group">
+              <label for="reg-name" class="form-label">ชื่อ-นามสกุล <span class="required">*</span></label>
+              <input type="text" id="reg-name" name="full_name" class="form-control" placeholder="เช่น นายสมชาย ใจดี" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-student-id" class="form-label">รหัสนักเรียน/นักศึกษา (8-10 หลัก) <span class="required">*</span></label>
+              <input type="text" id="reg-student-id" name="student_id" class="form-control" placeholder="เช่น 66010023" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-contact" class="form-label">อีเมลหรือเบอร์โทรศัพท์ <span class="required">*</span></label>
+              <input type="text" id="reg-contact" name="contact" class="form-control" placeholder="เช่น somchai@student.ac.th หรือ 0812345678" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password" class="form-label">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <span class="required">*</span></label>
+              <input type="password" id="reg-password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm-password" class="form-label">ยืนยันรหัสผ่าน <span class="required">*</span></label>
+              <input type="password" id="reg-confirm-password" name="confirm_password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">สร้างบัญชีผู้ใช้ ➔</button>
+
+            <div class="text-center mt-3 text-sm">
+              มีบัญชีอยู่แล้ว? <a href="#" class="font-bold text-primary" data-navigate="view-login">เข้าสู่ระบบ</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 4. หน้ากรอกใบสมัคร ขั้นตอนที่ 1 (Wireframe 4.4) -->
+      <!-- ========================================== -->
+      <section id="view-apply-step1" class="app-view">
+        <div class="view-header">
+          <h2 class="view-title">ใบสมัครสมาชิกชมรม</h2>
+          <div class="view-desc">กรอกข้อมูลให้ครบถ้วนเพื่อส่งให้เจ้าหน้าที่ตรวจสอบคุณสมบัติ</div>
+        </div>
+
+        <div class="form-step-indicator">
+          <span class="step-active">📌 ขั้นตอน 1 จาก 2: กรอกข้อมูลใบสมัคร</span>
+          <span>ถัดไป: ตรวจสอบข้อมูล</span>
+        </div>
+
+        <div class="card">
+          <form id="form-apply-step1" action="process_form.php" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="apply">
+            <div class="form-group">
+              <label for="apply-fullname" class="form-label">ชื่อ-นามสกุล <span class="required">*</span></label>
+              <input type="text" id="apply-fullname" name="full_name" class="form-control" value="นายกิตติศักดิ์ พัฒนกิจ" placeholder="ชื่อ-นามสกุลจริง" required>
+            </div>
+
+            <div class="form-group">
+              <label for="apply-studentid" class="form-label">รหัสนักเรียน/นักศึกษา <span class="required">*</span></label>
+              <input type="text" id="apply-studentid" name="student_id" class="form-control" value="66010023" placeholder="รหัสนักศึกษา 8-10 หลัก" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+              <label for="apply-contact" class="form-label">ช่องทางติดต่อ (อีเมลหรือเบอร์โทรศัพท์) <span class="required">*</span></label>
+              <input type="text" id="apply-contact" name="contact" class="form-control" value="081-234-5678" placeholder="เบอร์โทรหรืออีเมล" required>
+            </div>
+
+            <div class="form-group">
+              <label for="apply-club" class="form-label">เลือกชมรมที่ต้องการสมัคร <span class="required">*</span></label>
+              <select id="apply-club" name="club_id" class="form-select" required>
+                <!-- ป้อนด้วย JavaScript จาก MockDatabase.clubs -->
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">ตรวจสอบข้อมูล (ขั้นตอนถัดไป) ➔</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 5. หน้าตรวจสอบและยืนยัน ขั้นตอนที่ 2 (Wireframe 4.5) -->
+      <!-- ========================================== -->
+      <section id="view-apply-step2" class="app-view">
+        <div class="view-header">
+          <h2 class="view-title">ตรวจสอบใบสมัคร</h2>
+          <div class="view-desc">กรุณาตรวจสอบความถูกต้องของข้อมูลก่อนยืนยันการส่งใบสมัคร</div>
+        </div>
+
+        <div class="form-step-indicator">
+          <span>ขั้นตอน 1: กรอกข้อมูล</span>
+          <span class="step-active">📌 ขั้นตอน 2 จาก 2: ตรวจสอบและยืนยัน</span>
+        </div>
+
+        <div class="card">
+          <!-- กล่องแสดงสรุปข้อมูลที่ผู้สมัครกรอก -->
+          <div id="apply-step2-summary">
+            <!-- ป้อนด้วย JavaScript ใน App.renderApplicationStep2 -->
+          </div>
+
+          <div class="prototype-notice-box my-3">
+            <div class="prototype-badge">⚡ หมายเหตุการทดสอบต้นแบบ</div>
+            <div class="text-xs text-muted mt-1 leading-relaxed">
+              การกดยืนยันจะทำการจำลองเพิ่มข้อมูลลงในหน่วยความจำชั่วคราว (Client Memory) เพื่อทดสอบ UI
+              <strong>โดยไม่มีการบันทึกข้อมูลลงในฐานข้อมูลจริงเนื่องจากระบบยังไม่มีส่วน Backend</strong>
+            </div>
+          </div>
+
+          <form id="form-apply-confirm" action="process_form.php" method="POST">
+            <input type="hidden" name="form_type" value="apply">
+            <input type="hidden" id="confirm-fullname" name="full_name" value="">
+            <input type="hidden" id="confirm-studentid" name="student_id" value="">
+            <input type="hidden" id="confirm-contact" name="contact" value="">
+            <input type="hidden" id="confirm-clubid" name="club_id" value="">
+
+            <div class="summary-actions mt-3">
+              <button type="button" id="btn-back-to-step1" class="btn btn-secondary">⬅️ กลับไปแก้ไข</button>
+              <button type="submit" id="btn-confirm-submit" class="btn btn-primary">ยืนยันและส่งใบสมัคร ✅</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 6. หน้าติดตามสถานะใบสมัคร (Wireframe 4.6) -->
+      <!-- ========================================== -->
+      <section id="view-status" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">สถานะใบสมัคร</h2>
+            <div class="view-desc">ติดตามผลการพิจารณาใบสมัครของท่านแบบเรียลไทม์</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-apply-step1">+ สมัครชมรมเพิ่ม</button>
+        </div>
+
+        <!-- กล่องข้อมูลสถานะและ Timeline -->
+        <div id="status-container">
+          <!-- ป้อนข้อมูลด้วย JavaScript ใน App.renderApplicationStatus -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 7. หน้าข่าวสารและกิจกรรม (Wireframe 4.7) -->
+      <!-- ========================================== -->
+      <section id="view-news" class="app-view">
+        <div class="view-header">
+          <h2 class="view-title">ข่าวสารและกิจกรรม</h2>
+          <div class="view-desc">ศูนย์รวมประกาศ นัดหมาย และกิจกรรมสำคัญของชมรม</div>
+        </div>
+
+        <div class="search-filter-box">
+          <div class="form-group mb-2">
+            <input type="text" id="news-search-input" class="form-control" placeholder="🔍 ค้นหาหัวข้อข่าวสารหรือกิจกรรม...">
+          </div>
+
+          <div class="filter-chips-bar">
+            <button type="button" class="filter-chip active" data-news-filter="all">ทั้งหมด</button>
+            <button type="button" class="filter-chip" data-news-filter="news">เฉพาะข่าวสาร</button>
+            <button type="button" class="filter-chip" data-news-filter="event">เฉพาะกิจกรรม</button>
+          </div>
+        </div>
+
+        <div id="news-list-container">
+          <!-- ป้อนด้วย JavaScript ใน App.renderNewsAndEvents -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 8. หน้าเช็กชื่อด้วย QR Code (Wireframe 4.8) -->
+      <!-- ========================================== -->
+      <section id="view-qr-checkin" class="app-view">
+        <div class="view-header text-center">
+          <h2 class="view-title">เช็กชื่อเข้าร่วมกิจกรรม</h2>
+          <div class="view-desc">สแกน QR Code ประจำกิจกรรมเพื่อบันทึกการเข้าร่วมแบบดิจิทัล</div>
+        </div>
+
+        <!-- กล่องผลการเช็กชื่อ -->
+        <div id="checkin-result-box" class="checkin-result-box">
+          <div class="result-icon">ℹ️</div>
+          <div class="result-text">
+            <strong>สถานะปัจจุบัน: ยังไม่ได้เช็กชื่อ</strong>
+            <div class="text-xs text-muted">กรุณาสแกน QR Code ของกิจกรรมหรือกรอกรหัสยืนยัน</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <!-- กรอบจำลองกล้องสแกน QR Code Cyber HUD -->
+          <div class="qr-scanner-frame" id="qr-scanner-sim">
+            <div class="text-sm font-medium" id="scan-status-text">ระบบส่องกล้องสแกน QR Code ดิจิทัล</div>
+            <div class="scanner-viewfinder">
+              <div class="scan-corner-tr"></div>
+              <div class="scan-corner-bl"></div>
+              <div class="scan-line"></div>
+              <span class="text-xs text-muted">จัดวาง QR Code ในกรอบนี้</span>
+            </div>
+            <button type="button" id="btn-simulate-scan" class="btn btn-outline" style="color: #38bdf8; border-color: #38bdf8; background: rgba(11, 25, 46, 0.7); backdrop-filter: blur(8px);">
+              📷 กดเพื่อเปิดกล้องจำลองการสแกน
+            </button>
+          </div>
+
+          <div class="text-center my-3 text-sm text-muted font-bold">— หรือระบุรหัสกิจกรรม —</div>
+
+          <!-- ช่องกรอกรหัสกิจกรรมโดยตรง -->
+          <form id="form-manual-checkin" action="process_form.php" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="checkin">
+            <div class="form-group">
+              <label for="manual-event-code" class="form-label">กรอกรหัสกิจกรรม (กรณีกล้องไม่พร้อมใช้งาน):</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="manual-event-code" name="event_code" class="form-control" placeholder="เช่น EVT-2026-01" style="text-transform: uppercase;">
+                <button type="submit" class="btn btn-primary" style="white-space: nowrap;">เช็กชื่อ</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="text-xs text-muted mt-2">
+            * ระบบมีกลไกป้องกันการเช็กชื่อซ้ำในกิจกรรมเดียวกัน ตามข้อกำหนด NFR-06
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 9. หน้าบัตรสมาชิกดิจิทัล (Wireframe 4.9) -->
+      <!-- ========================================== -->
+      <section id="view-card" class="app-view">
+        <div class="view-header text-center">
+          <h2 class="view-title">บัตรสมาชิกดิจิทัล</h2>
+          <div class="view-desc">Digital Club Membership Pass พร้อม QR Code ยืนยันสถานะ</div>
+        </div>
+
+        <div id="digital-card-container">
+          <!-- ป้อนด้วย JavaScript ใน App.renderDigitalCard -->
+        </div>
+
+        <div class="card mt-3">
+          <h4 class="font-bold text-sm">ข้อกำหนดและสิทธิ์การใช้งานบัตร</h4>
+          <ul class="text-xs text-muted mt-2" style="padding-left: 18px; line-height: 1.6;">
+            <li>แสดงบัตรนี้ต่อเจ้าหน้าที่ชมรมเพื่อใช้สิทธิ์เข้าร่วมกิจกรรมและใช้อุปกรณ์</li>
+            <li>QR Code บนบัตรเป็นรหัสเฉพาะบุคคลที่ระบบออกให้อัตโนมัติหลังได้รับการอนุมัติ</li>
+            <li>ตามข้อกำหนด บัตรดิจิทัลนี้ใช้เพื่อยืนยันการเป็นสมาชิกชมรมภายในสถานศึกษาเท่านั้น</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 10. หน้าแดชบอร์ดเจ้าหน้าที่ (Wireframe 4.10) -->
+      <!-- ========================================== -->
+      <section id="view-officer-dashboard" class="app-view">
+        <div class="view-header">
+          <h2 class="view-title">แดชบอร์ดเจ้าหน้าที่ชมรม</h2>
+          <div class="view-desc">สรุปตัวชี้วัดและศูนย์ควบคุมระบบรับสมัครสมาชิก</div>
+        </div>
+
+        <!-- ตัวเลขสถิติภาพรวม 3 ค่าหลักตาม Wireframe 4.10 -->
+        <div class="grid-stats">
+          <div class="stat-card primary">
+            <div id="stat-total-apps" class="stat-num">0</div>
+            <div class="stat-lbl">ผู้สมัครทั้งหมด</div>
+          </div>
+          <div class="stat-card warning">
+            <div id="stat-pending-apps" class="stat-num text-warning">0</div>
+            <div class="stat-lbl">รอตรวจสอบ</div>
+          </div>
+          <div class="stat-card success">
+            <div id="stat-total-members" class="stat-num text-success">0</div>
+            <div class="stat-lbl">สมาชิกทั้งหมด</div>
+          </div>
+        </div>
+
+        <!-- เมนูจัดการงานหลักของเจ้าหน้าที่ตาม Wireframe 4.10 -->
+        <h4 class="section-subtitle mt-4 mb-2">เมนูการจัดการ</h4>
+        <div class="quick-action-grid">
+          <button type="button" class="btn btn-secondary btn-block" data-navigate="view-officer-applications">
+            📋 จัดการใบสมัคร (อนุมัติ/ไม่อนุมัติ)
+          </button>
+          <button type="button" class="btn btn-secondary btn-block" data-navigate="view-officer-members">
+            👥 จัดการสมาชิกชมรม
+          </button>
+          <button type="button" class="btn btn-secondary btn-block" data-navigate="view-officer-create-news">
+            📢 สร้างข่าวสารและกิจกรรม
+          </button>
+          <button type="button" class="btn btn-secondary btn-block" data-navigate="view-officer-event-qr">
+            📱 จัดการ QR Code กิจกรรม
+          </button>
+          <button type="button" class="btn btn-secondary btn-block" data-navigate="view-officer-reports">
+            📊 รายงานข้อมูลสมาชิก
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 11. หน้าจัดการใบสมัคร (Wireframe 4.11) -->
+      <!-- ========================================== -->
+      <section id="view-officer-applications" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">จัดการใบสมัคร</h2>
+            <div class="view-desc">ค้นหา ตรวจสอบข้อมูล และพิจารณาอนุมัติใบสมัคร</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-officer-dashboard">กลับแดชบอร์ด</button>
+        </div>
+
+        <!-- ตัวกรองการค้นหาตาม Wireframe 4.11 -->
+        <div class="card" style="padding: 14px;">
+          <div class="form-group mb-2">
+            <input type="text" id="officer-search-app" class="form-control" placeholder="🔍 ค้นหาชื่อ หรือ รหัสนักเรียน/นักศึกษา...">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <select id="officer-filter-status" class="form-select">
+              <option value="all">สถานะทั้งหมด</option>
+              <option value="pending">รอตรวจสอบ</option>
+              <option value="approved">อนุมัติแล้ว</option>
+              <option value="rejected">ไม่อนุมัติ</option>
+            </select>
+            <select id="officer-filter-club" class="form-select">
+              <!-- ป้อนด้วย JavaScript -->
+            </select>
+          </div>
+        </div>
+
+        <!-- รายการใบสมัคร -->
+        <div id="officer-apps-list">
+          <!-- ป้อนด้วย JavaScript ใน App.renderOfficerApplications -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 12. หน้ารายชื่อสมาชิก (Wireframe 4.13) -->
+      <!-- ========================================== -->
+      <section id="view-officer-members" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">จัดการสมาชิก</h2>
+            <div class="view-desc">รายชื่อสมาชิกชมรมที่ผ่านการอนุมัติแล้ว</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-officer-dashboard">กลับแดชบอร์ด</button>
+        </div>
+
+        <div class="card" style="padding: 14px;">
+          <div class="form-group mb-2">
+            <input type="text" id="member-search-input" class="form-control" placeholder="🔍 ค้นหาชื่อ, รหัสนักศึกษา หรือรหัสสมาชิก...">
+          </div>
+          <select id="member-filter-club" class="form-select">
+            <!-- ป้อนด้วย JavaScript -->
+          </select>
+        </div>
+
+        <div id="officer-members-list">
+          <!-- ป้อนด้วย JavaScript ใน App.renderOfficerMembers -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 13. หน้ารายงานข้อมูลสมาชิก (Wireframe 4.14) -->
+      <!-- ========================================== -->
+      <section id="view-officer-reports" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">รายงานข้อมูลสมาชิก</h2>
+            <div class="view-desc">สรุปภาพรวมและสัดส่วนจำนวนสมาชิกแยกตามชมรม</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-officer-dashboard">กลับแดชบอร์ด</button>
+        </div>
+
+        <div class="card" style="padding: 14px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <select id="report-filter-period" class="form-select">
+              <option value="all">ช่วงเวลา: ภาคเรียนที่ 2/2569</option>
+              <option value="term1">ภาคเรียนที่ 1/2569</option>
+            </select>
+            <select id="report-filter-club" class="form-select">
+              <!-- ป้อนด้วย JavaScript -->
+            </select>
+          </div>
+        </div>
+
+        <div class="card" id="report-stats-container">
+          <!-- ป้อนด้วย JavaScript ใน App.renderOfficerReports -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 14. หน้าสร้างข่าวสาร/กิจกรรม (Wireframe 4.15) -->
+      <!-- ========================================== -->
+      <section id="view-officer-create-news" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">สร้างข่าวสาร / กิจกรรม</h2>
+            <div class="view-desc">เผยแพร่ประกาศข่าวสารหรือเปิดรับเช็กชื่อกิจกรรมใหม่</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-officer-dashboard">กลับแดชบอร์ด</button>
+        </div>
+
+        <div class="card">
+          <form id="form-create-news" action="process_form.php" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="create_news">
+            <div class="form-group">
+              <label for="news-type" class="form-label">ประเภทประกาศ <span class="required">*</span></label>
+              <select id="news-type" name="news_type" class="form-select" required>
+                <option value="news">ข่าวสารทั่วไป</option>
+                <option value="event">กิจกรรมชมรม (มีระบบเช็กชื่อด้วย QR Code)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="news-title" class="form-label">หัวข้อประกาศ <span class="required">*</span></label>
+              <input type="text" id="news-title" name="news_title" class="form-control" placeholder="เช่น การประชุมสมาชิกประจำสัปดาห์" required>
+            </div>
+
+            <div class="form-group">
+              <label for="news-content" class="form-label">รายละเอียดเนื้อหา <span class="required">*</span></label>
+              <textarea id="news-content" name="news_content" class="form-control" rows="4" placeholder="พิมพ์รายละเอียด วัตถุประสงค์ และข้อมูลสำคัญ..." required></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="news-date" class="form-label">วันที่จัดกิจกรรม</label>
+                <input type="text" id="news-date" name="news_date" class="form-control" placeholder="เช่น 28 พ.ย. 2569">
+              </div>
+              <div class="form-group">
+                <label for="news-time" class="form-label">เวลา</label>
+                <input type="text" id="news-time" name="news_time" class="form-control" placeholder="เช่น 13:00 - 15:30 น.">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="news-location" class="form-label">สถานที่จัดกิจกรรม</label>
+              <input type="text" id="news-location" name="news_location" class="form-control" placeholder="เช่น ลานกิจกรรม อาคาร 1">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">บันทึกและประกาศ (จำลอง) 📢</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 15. หน้าสร้าง QR Code กิจกรรม (Wireframe 4.16) -->
+      <!-- ========================================== -->
+      <section id="view-officer-event-qr" class="app-view">
+        <div class="view-header flex-between">
+          <div>
+            <h2 class="view-title">QR Code กิจกรรม</h2>
+            <div class="view-desc">สร้างและแสดง QR Code เพื่อให้สมาชิกสแกนเช็กชื่อหน้างาน</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline" data-navigate="view-officer-dashboard">กลับแดชบอร์ด</button>
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <label for="officer-event-select" class="form-label">เลือกกิจกรรมที่ต้องการแสดง QR Code:</label>
+            <select id="officer-event-select" class="form-select">
+              <!-- ป้อนด้วย JavaScript -->
+            </select>
+          </div>
+
+          <div id="officer-qr-display" class="my-3">
+            <!-- ป้อนด้วย JavaScript ใน App.renderOfficerEventQR -->
+          </div>
+
+          <div class="flex-between my-3" style="background: var(--bg-subtle); padding: 13px 18px; border-radius: var(--radius-md);">
+            <span class="text-sm font-medium">จำนวนผู้เช็กชื่อแล้ว:</span>
+            <span id="officer-attendee-count" class="font-bold highlight-text text-lg">0 คน</span>
+          </div>
+
+          <button type="button" id="btn-toggle-event-checkin" class="btn btn-danger btn-block">
+            🛑 ปิดการเช็กชื่อกิจกรรมนี้
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- เมนูด้านล่าง (Floating Bottom Nav - Wireframe 4.1) -->
+    <!-- ========================================== -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="เมนูหลักด้านล่าง">
+      <button type="button" class="nav-item active" data-navigate="view-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">หน้าแรก</span>
+      </button>
+      <button type="button" class="nav-item" data-navigate="view-status">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">สถานะ</span>
+      </button>
+      <button type="button" class="nav-item" data-navigate="view-news">
+        <span class="nav-icon">📰</span>
+        <span class="nav-label">ข่าวสาร</span>
+      </button>
+      <button type="button" class="nav-item" data-navigate="view-card">
+        <span class="nav-icon">🪪</span>
+        <span class="nav-label">บัตรสมาชิก</span>
+      </button>
+      <button type="button" class="nav-item" data-navigate="view-officer-dashboard">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">เจ้าหน้าที่</span>
+      </button>
+    </nav>
+
+  </div><!-- จบ .app-shell-frame -->
+
+  <!-- ========================================== -->
+  <!-- หน้าต่างแจ้งเตือนและข้อความ Modal รวม -->
+  <!-- ========================================== -->
+  <div id="app-modal" class="app-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span id="modal-title">แจ้งเตือน</span>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- เนื้อหาป้อนโดย JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-cancel-btn" style="display: none;" onclick="App.closeCustomModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-confirm-btn">ตกลง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Scripts (เรียงลำดับ Dependency ไม่ใช้ Framework) -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

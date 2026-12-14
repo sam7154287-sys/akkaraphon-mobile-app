@@ -1,0 +1,444 @@
+/**
+ * style.css
+ * Modern Blue Pixel UI System (Retro-Futuristic 8-Bit / 16-Bit Cyber Theme)
+ * ออกแบบในสไตล์ Pixel UI ระดับพรีเมียม โทนสีฟ้าล้ำสมัย (Cyber Electric & Neon Cyan)
+ * โดดเด่นด้วย Pixel Border, Hard Drop Shadows, CRT Scanline Grid, 
+ * และ Angular Arcade Typography ที่ผสมผสานความคลาสสิกของเกมย้อนยุคกับความคมชัดทันสมัย
+ */
+
+:root {
+  /* =========================================================
+     1. Modern Blue Pixel Palette (โทนสีฟ้าล้ำสมัย ไซแอน และดีปเนวี่)
+     ========================================================= */
+  --pixel-blue-bg: #070d19;          /* Deep Cyber Midnight Base */
+  --pixel-blue-canvas: #0a1426;      /* Secondary Dark Navy Canvas */
+  --pixel-blue-card: #0f1e38;        /* Arcade Panel Base */
+  --pixel-blue-card-hover: #14284b;  /* Hover Panel */
+  --pixel-blue-subtle: #162a4d;      /* Subtle Pixel Container */
+  
+  /* Electric Pixel Blue Accents */
+  --pixel-cyan: #00f0ff;             /* Electric Cyber Cyan */
+  --pixel-cyan-light: #7df9ff;       /* Bright Cyan Highlight */
+  --pixel-sky: #38bdf8;              /* Vibrant Sky Blue */
+  --pixel-blue-primary: #0284c7;     /* Cobalt Primary */
+  --pixel-blue-dark: #1e3a8a;        /* Royal Deep Blue */
+  --pixel-blue-ice: #e0f2fe;         /* Crisp Ice White */
+  
+  /* Pixel Shadow & Border Colors */
+  --pixel-border-color: #1e3a8a;     /* Standard Pixel Border */
+  --pixel-border-neon: #00f0ff;      /* Electric Glowing Border */
+  --pixel-border-sky: #38bdf8;       /* Highlight Border */
+  --pixel-shadow-black: #02050c;     /* Hard Pixel Drop Shadow */
+  --pixel-cyan-glow: rgba(0, 240, 255, 0.45);
+  --pixel-sky-glow: rgba(56, 189, 248, 0.35);
+
+  /* Primary Brand Tokens */
+  --primary: var(--pixel-blue-primary);
+  --primary-hover: #0369a1;
+  --primary-light: #0d2347;
+  --accent-cyan: var(--pixel-cyan);
+
+  /* Status Colors in 8-Bit Pixel Aesthetic */
+  --status-pending: #fbbf24;         /* Amber Pixel */
+  --status-pending-bg: rgba(251, 191, 36, 0.15);
+  --status-pending-border: #f59e0b;
+  --status-pending-shadow: #78350f;
+
+  --status-approved: #34d399;        /* Emerald Pixel */
+  --status-approved-bg: rgba(52, 211, 153, 0.15);
+  --status-approved-border: #10b981;
+  --status-approved-shadow: #064e3b;
+
+  --status-rejected: #f87171;        /* Crimson Pixel */
+  --status-rejected-bg: rgba(248, 113, 113, 0.15);
+  --status-rejected-border: #ef4444;
+  --status-rejected-shadow: #7f1d1d;
+
+  /* Typography Colors */
+  --text-main: #f8fafc;              /* Pure Crisp White */
+  --text-sub: #cbd5e1;               /* Cool Light Slate */
+  --text-muted: #94a3b8;             /* Pixel Muted Blue-Gray */
+  --text-cyan: #00f0ff;              /* Cyan Highlight */
+  --text-yellow: #fde047;            /* Pixel Gold */
+
+  /* Authentic Pixel Shadows (Hard Drop Shadows, No Blurring!) */
+  --pixel-shadow-xs: 2px 2px 0px var(--pixel-shadow-black);
+  --pixel-shadow-sm: 3px 3px 0px var(--pixel-shadow-black);
+  --pixel-shadow-md: 4px 4px 0px var(--pixel-shadow-black);
+  --pixel-shadow-lg: 6px 6px 0px var(--pixel-shadow-black);
+  --pixel-shadow-xl: 8px 8px 0px var(--pixel-shadow-black);
+
+  /* Typography */
+  --font-pixel: 'Silkscreen', 'Press Start 2P', monospace;
+  --font-heading: 'Chakra Petch', 'Prompt', sans-serif;
+  --font-body: 'Chakra Petch', 'Prompt', -apple-system, sans-serif;
+
+  --header-height: 64px;
+  --bottom-nav-height: 72px;
+}
+
+/* =========================================================
+   2. Reset & Modern Pixel Canvas Background Setup
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* Pixel Art UI ห้ามใช้ Border Radius มน */
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--pixel-blue-bg);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--pixel-blue-bg);
+  /* พื้นหลัง Cyber Pixel Matrix Grid ล้ำยุค */
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 85% 80%, rgba(2, 132, 199, 0.12) 0%, transparent 50%);
+  background-size: 16px 16px, 16px 16px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding-bottom: calc(var(--bottom-nav-height) + 28px);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   3. Decorative Pixel Cyber Grid & Scanline Overlay
+   ========================================================= */
+.pixel-bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pixel-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* แสงเรืองรองขอบจอด้านบนสไตล์ตู้เกมอาเขต (Arcade CRT Glow) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #00f0ff, #38bdf8, #2563eb, #00f0ff);
+  background-size: 200% 100%;
+  animation: pixelBorderGlow 4s linear infinite;
+  z-index: 1100;
+  box-shadow: 0 0 14px var(--pixel-cyan);
+}
+
+@keyframes pixelBorderGlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* =========================================================
+   4. Global Mock Banner (8-Bit Retro Warning Ticker)
+   ========================================================= */
+.global-mock-banner {
+  background: #060d1b;
+  color: #e0f2fe;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 9px 16px;
+  border-bottom: 2px solid var(--pixel-cyan);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 0 var(--pixel-shadow-black);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.global-mock-banner strong {
+  color: var(--pixel-cyan);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--pixel-cyan);
+}
+
+/* =========================================================
+   5. Pixel Arcade Header & Console Branding
+   ========================================================= */
+.app-header {
+  background: #091428;
+  border-bottom: 3px solid var(--pixel-cyan);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: sticky;
+  top: 38px;
+  z-index: 900;
+  box-shadow: 0 4px 0 var(--pixel-shadow-black), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+
+.brand-wrapper:hover {
+  transform: translate(-1px, -1px);
+}
+
+/* ไอคอนโลโก้สไตล์ 8-Bit Pixel Box */
+.brand-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: #0c1c38;
+  color: var(--pixel-cyan);
+  border: 3px solid var(--pixel-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 
+    3px 3px 0 var(--pixel-shadow-black),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.25),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.brand-wrapper:hover .brand-logo-icon {
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 
+    3px 3px 0 var(--pixel-shadow-black),
+    0 0 12px var(--pixel-cyan);
+  transform: rotate(-3deg);
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+.brand-subtitle {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--pixel-cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ป้ายสถานะ Role Badge แบบ 8-Bit Level Tag */
+.role-badge {
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border: 2px solid var(--pixel-cyan);
+  background: #09172e;
+  color: var(--pixel-cyan);
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.role-badge.role-applicant {
+  border-color: var(--pixel-cyan);
+  color: var(--pixel-cyan);
+}
+
+.role-badge.role-member {
+  border-color: var(--status-approved);
+  color: var(--status-approved);
+}
+
+.role-badge.role-officer {
+  border-color: var(--status-pending);
+  color: var(--status-pending);
+}
+
+/* =========================================================
+   6. Role Switcher Bar (Pixel Segmented Controller)
+   ========================================================= */
+.role-switcher-bar {
+  background: #0a152a;
+  border-bottom: 2px solid var(--pixel-blue-border-dim);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 850;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.role-switcher-title {
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  color: var(--pixel-sky);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.role-btn-group {
+  display: flex;
+  gap: 6px;
+  background: #060d1b;
+  padding: 4px;
+  border: 2px solid #1e3a8a;
+  box-shadow: inset 2px 2px 0 var(--pixel-shadow-black);
+}
+
+.role-btn {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.role-btn:hover {
+  color: #ffffff;
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.role-btn.active {
+  background: var(--pixel-cyan);
+  color: #060d1b;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+/* =========================================================
+   7. Typography & General Layout Helpers
+   ========================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.view-header {
+  margin-bottom: 22px;
+}
+
+.view-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 2px 2px 0 var(--pixel-shadow-black);
+}
+
+.view-title::before {
+  content: "■";
+  color: var(--pixel-cyan);
+  font-size: 14px;
+}
+
+.view-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pixel-sky);
+  margin: 18px 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-subtitle::before {
+  content: "▶";
+  font-size: 10px;
+  color: var(--pixel-cyan);
+}
+
+.text-muted { color: var(--text-muted); }
+.text-cyan { color: var(--pixel-cyan); }
+.text-success { color: var(--status-approved); }
+.text-warning { color: var(--status-pending); }
+.text-danger { color: var(--status-rejected); }
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 14px; }
+.mt-4 { margin-top: 20px; }
+.my-3 { margin-top: 14px; margin-bottom: 14px; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 600; }
+.highlight-text { 
+  color: var(--pixel-cyan); 
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
